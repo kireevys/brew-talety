@@ -1,0 +1,124 @@
+---
+source: crates/core/tests/pure_core.rs
+---
+{
+  "final_state": {
+    "RequireMeatEngine": {
+      "issue": {
+        "RefundAndRelease": {
+          "payment_id": 13,
+          "reason": "BrewFailed",
+          "refund": "Confirmed",
+          "release": "NoAnswer",
+          "reservation_id": 7
+        }
+      },
+      "order": {
+        "id": 42,
+        "price": "250",
+        "recipe": "Espresso"
+      }
+    }
+  },
+  "steps": [
+    {
+      "result": {
+        "Ok": {
+          "commands": [
+            {
+              "Refund": {
+                "payment_id": 13
+              }
+            },
+            {
+              "Release": {
+                "reservation_id": 7
+              }
+            }
+          ],
+          "state": {
+            "BrewFailed": {
+              "order": {
+                "id": 42,
+                "price": "250",
+                "recipe": "Espresso"
+              },
+              "payment_id": 13,
+              "pending": "RefundAndRelease",
+              "reservation_id": 7
+            }
+          }
+        }
+      },
+      "step": "01_brewfailed"
+    },
+    {
+      "result": {
+        "Ok": {
+          "commands": [],
+          "state": {
+            "BrewFailed": {
+              "order": {
+                "id": 42,
+                "price": "250",
+                "recipe": "Espresso"
+              },
+              "payment_id": 13,
+              "pending": {
+                "Refund": {
+                  "release": "NoAnswer"
+                }
+              },
+              "reservation_id": 7
+            }
+          }
+        }
+      },
+      "step": "02_deadline"
+    },
+    {
+      "result": {
+        "Err": "UnexpectedEvent"
+      },
+      "step": "03_deadline"
+    },
+    {
+      "result": {
+        "Ok": {
+          "commands": [
+            {
+              "CallMeatEngine": {
+                "order_id": 42
+              }
+            }
+          ],
+          "state": {
+            "RequireMeatEngine": {
+              "issue": {
+                "RefundAndRelease": {
+                  "payment_id": 13,
+                  "reason": "BrewFailed",
+                  "refund": "Confirmed",
+                  "release": "NoAnswer",
+                  "reservation_id": 7
+                }
+              },
+              "order": {
+                "id": 42,
+                "price": "250",
+                "recipe": "Espresso"
+              }
+            }
+          }
+        }
+      },
+      "step": "04_refunded"
+    },
+    {
+      "result": {
+        "Err": "UnexpectedEvent"
+      },
+      "step": "05_refunded"
+    }
+  ]
+}

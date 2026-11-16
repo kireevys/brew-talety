@@ -1,0 +1,84 @@
+---
+source: crates/core/tests/pure_core.rs
+---
+{
+  "final_state": {
+    "RequireMeatEngine": {
+      "issue": {
+        "Consume": {
+          "payment_id": 13,
+          "reservation_id": 7,
+          "result": "NoAnswer"
+        }
+      },
+      "order": {
+        "id": 42,
+        "price": "250",
+        "recipe": "Espresso"
+      }
+    }
+  },
+  "steps": [
+    {
+      "result": {
+        "Ok": {
+          "commands": [
+            {
+              "Consume": {
+                "reservation_id": 7
+              }
+            }
+          ],
+          "state": {
+            "Brewed": {
+              "order": {
+                "id": 42,
+                "price": "250",
+                "recipe": "Espresso"
+              },
+              "payment_id": 13,
+              "reservation_id": 7
+            }
+          }
+        }
+      },
+      "step": "01_brewed"
+    },
+    {
+      "result": {
+        "Ok": {
+          "commands": [
+            {
+              "CallMeatEngine": {
+                "order_id": 42
+              }
+            }
+          ],
+          "state": {
+            "RequireMeatEngine": {
+              "issue": {
+                "Consume": {
+                  "payment_id": 13,
+                  "reservation_id": 7,
+                  "result": "NoAnswer"
+                }
+              },
+              "order": {
+                "id": 42,
+                "price": "250",
+                "recipe": "Espresso"
+              }
+            }
+          }
+        }
+      },
+      "step": "02_deadline"
+    },
+    {
+      "result": {
+        "Err": "UnexpectedEvent"
+      },
+      "step": "03_deadline"
+    }
+  ]
+}

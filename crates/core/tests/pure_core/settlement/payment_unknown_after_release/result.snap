@@ -1,0 +1,83 @@
+---
+source: crates/core/tests/pure_core.rs
+---
+{
+  "final_state": {
+    "RequireMeatEngine": {
+      "issue": {
+        "Release": {
+          "reason": "PaymentTimedOut",
+          "reservation_id": 7,
+          "result": "Confirmed"
+        }
+      },
+      "order": {
+        "id": 42,
+        "price": "250",
+        "recipe": "Espresso"
+      }
+    }
+  },
+  "steps": [
+    {
+      "result": {
+        "Ok": {
+          "commands": [
+            {
+              "Release": {
+                "reservation_id": 7
+              }
+            }
+          ],
+          "state": {
+            "PaymentTimedOut": {
+              "order": {
+                "id": 42,
+                "price": "250",
+                "recipe": "Espresso"
+              },
+              "reservation_id": 7
+            }
+          }
+        }
+      },
+      "step": "01_deadline"
+    },
+    {
+      "result": {
+        "Ok": {
+          "commands": [
+            {
+              "CallMeatEngine": {
+                "order_id": 42
+              }
+            }
+          ],
+          "state": {
+            "RequireMeatEngine": {
+              "issue": {
+                "Release": {
+                  "reason": "PaymentTimedOut",
+                  "reservation_id": 7,
+                  "result": "Confirmed"
+                }
+              },
+              "order": {
+                "id": 42,
+                "price": "250",
+                "recipe": "Espresso"
+              }
+            }
+          }
+        }
+      },
+      "step": "02_released"
+    },
+    {
+      "result": {
+        "Err": "UnexpectedEvent"
+      },
+      "step": "03_paid"
+    }
+  ]
+}

@@ -1,0 +1,131 @@
+---
+source: crates/core/tests/pure_core.rs
+---
+{
+  "final_state": {
+    "RequireMeatEngine": {
+      "issue": {
+        "Release": {
+          "reason": "PaymentTimedOut",
+          "reservation_id": 7,
+          "result": "Confirmed"
+        }
+      },
+      "order": {
+        "id": 42,
+        "price": "250",
+        "recipe": "Espresso"
+      }
+    }
+  },
+  "steps": [
+    {
+      "result": {
+        "Ok": {
+          "commands": [
+            {
+              "Reserve": {
+                "recipe": "Espresso"
+              }
+            }
+          ],
+          "state": {
+            "Reserving": {
+              "order": {
+                "id": 42,
+                "price": "250",
+                "recipe": "Espresso"
+              }
+            }
+          }
+        }
+      },
+      "step": "01_start"
+    },
+    {
+      "result": {
+        "Ok": {
+          "commands": [
+            {
+              "Charge": {
+                "amount": "250",
+                "order_id": 42
+              }
+            }
+          ],
+          "state": {
+            "Reserved": {
+              "order": {
+                "id": 42,
+                "price": "250",
+                "recipe": "Espresso"
+              },
+              "reservation_id": 7
+            }
+          }
+        }
+      },
+      "step": "02_reserved"
+    },
+    {
+      "result": {
+        "Ok": {
+          "commands": [
+            {
+              "Release": {
+                "reservation_id": 7
+              }
+            }
+          ],
+          "state": {
+            "PaymentTimedOut": {
+              "order": {
+                "id": 42,
+                "price": "250",
+                "recipe": "Espresso"
+              },
+              "reservation_id": 7
+            }
+          }
+        }
+      },
+      "step": "03_deadline_expired"
+    },
+    {
+      "result": {
+        "Err": "UnexpectedEvent"
+      },
+      "step": "04_repeat_deadline"
+    },
+    {
+      "result": {
+        "Ok": {
+          "commands": [
+            {
+              "CallMeatEngine": {
+                "order_id": 42
+              }
+            }
+          ],
+          "state": {
+            "RequireMeatEngine": {
+              "issue": {
+                "Release": {
+                  "reason": "PaymentTimedOut",
+                  "reservation_id": 7,
+                  "result": "Confirmed"
+                }
+              },
+              "order": {
+                "id": 42,
+                "price": "250",
+                "recipe": "Espresso"
+              }
+            }
+          }
+        }
+      },
+      "step": "04_repeat_deadline_ack_released"
+    }
+  ]
+}

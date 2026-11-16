@@ -1,0 +1,163 @@
+---
+source: crates/core/tests/pure_core.rs
+---
+{
+  "final_state": {
+    "Failed": {
+      "order": {
+        "id": 0,
+        "price": "0",
+        "recipe": "Espresso"
+      },
+      "reason": "BrewFailed"
+    }
+  },
+  "steps": [
+    {
+      "result": {
+        "Ok": {
+          "commands": [
+            {
+              "Reserve": {
+                "recipe": "Espresso"
+              }
+            }
+          ],
+          "state": {
+            "Reserving": {
+              "order": {
+                "id": 0,
+                "price": "0",
+                "recipe": "Espresso"
+              }
+            }
+          }
+        }
+      },
+      "step": "01_start"
+    },
+    {
+      "result": {
+        "Ok": {
+          "commands": [
+            {
+              "Charge": {
+                "amount": "0",
+                "order_id": 0
+              }
+            }
+          ],
+          "state": {
+            "Reserved": {
+              "order": {
+                "id": 0,
+                "price": "0",
+                "recipe": "Espresso"
+              },
+              "reservation_id": 0
+            }
+          }
+        }
+      },
+      "step": "02_reserved"
+    },
+    {
+      "result": {
+        "Ok": {
+          "commands": [
+            {
+              "Brew": {
+                "recipe": "Espresso"
+              }
+            }
+          ],
+          "state": {
+            "Brewing": {
+              "order": {
+                "id": 0,
+                "price": "0",
+                "recipe": "Espresso"
+              },
+              "payment_id": 0,
+              "reservation_id": 0
+            }
+          }
+        }
+      },
+      "step": "03_paid"
+    },
+    {
+      "result": {
+        "Ok": {
+          "commands": [
+            {
+              "Refund": {
+                "payment_id": 0
+              }
+            },
+            {
+              "Release": {
+                "reservation_id": 0
+              }
+            }
+          ],
+          "state": {
+            "BrewFailed": {
+              "order": {
+                "id": 0,
+                "price": "0",
+                "recipe": "Espresso"
+              },
+              "payment_id": 0,
+              "pending": "RefundAndRelease",
+              "reservation_id": 0
+            }
+          }
+        }
+      },
+      "step": "04_brewfailed"
+    },
+    {
+      "result": {
+        "Ok": {
+          "commands": [],
+          "state": {
+            "BrewFailed": {
+              "order": {
+                "id": 0,
+                "price": "0",
+                "recipe": "Espresso"
+              },
+              "payment_id": 0,
+              "pending": {
+                "Refund": {
+                  "release": "Confirmed"
+                }
+              },
+              "reservation_id": 0
+            }
+          }
+        }
+      },
+      "step": "04_brewfailed_ack_released"
+    },
+    {
+      "result": {
+        "Ok": {
+          "commands": [],
+          "state": {
+            "Failed": {
+              "order": {
+                "id": 0,
+                "price": "0",
+                "recipe": "Espresso"
+              },
+              "reason": "BrewFailed"
+            }
+          }
+        }
+      },
+      "step": "04_brewfailed_result_refunded"
+    }
+  ]
+}

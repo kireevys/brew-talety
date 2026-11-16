@@ -1,0 +1,102 @@
+---
+source: crates/core/tests/pure_core.rs
+---
+{
+  "final_state": {
+    "Failed": {
+      "order": {
+        "id": 42,
+        "price": "250",
+        "recipe": "Espresso"
+      },
+      "reason": "BrewFailed"
+    }
+  },
+  "steps": [
+    {
+      "result": {
+        "Ok": {
+          "commands": [
+            {
+              "Refund": {
+                "payment_id": 13
+              }
+            },
+            {
+              "Release": {
+                "reservation_id": 7
+              }
+            }
+          ],
+          "state": {
+            "BrewFailed": {
+              "order": {
+                "id": 42,
+                "price": "250",
+                "recipe": "Espresso"
+              },
+              "payment_id": 13,
+              "pending": "RefundAndRelease",
+              "reservation_id": 7
+            }
+          }
+        }
+      },
+      "step": "01_brewfailed"
+    },
+    {
+      "result": {
+        "Ok": {
+          "commands": [],
+          "state": {
+            "BrewFailed": {
+              "order": {
+                "id": 42,
+                "price": "250",
+                "recipe": "Espresso"
+              },
+              "payment_id": 13,
+              "pending": {
+                "Refund": {
+                  "release": "Confirmed"
+                }
+              },
+              "reservation_id": 7
+            }
+          }
+        }
+      },
+      "step": "02_released"
+    },
+    {
+      "result": {
+        "Err": "UnexpectedEvent"
+      },
+      "step": "03_released"
+    },
+    {
+      "result": {
+        "Ok": {
+          "commands": [],
+          "state": {
+            "Failed": {
+              "order": {
+                "id": 42,
+                "price": "250",
+                "recipe": "Espresso"
+              },
+              "reason": "BrewFailed"
+            }
+          }
+        }
+      },
+      "step": "04_refunded"
+    },
+    {
+      "result": {
+        "Err": "UnexpectedEvent"
+      },
+      "step": "05_refunded"
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+---
+source: crates/core/tests/pure_core.rs
+---
+{
+  "final_state": {
+    "Failed": {
+      "order": {
+        "id": 42,
+        "price": "250",
+        "recipe": "Espresso"
+      },
+      "reason": "PaymentFailed"
+    }
+  },
+  "steps": [
+    {
+      "result": {
+        "Ok": {
+          "commands": [
+            {
+              "Release": {
+                "reservation_id": 7
+              }
+            }
+          ],
+          "state": {
+            "PaymentDeclined": {
+              "order": {
+                "id": 42,
+                "price": "250",
+                "recipe": "Espresso"
+              },
+              "reservation_id": 7
+            }
+          }
+        }
+      },
+      "step": "01_paymentfailed"
+    },
+    {
+      "result": {
+        "Ok": {
+          "commands": [],
+          "state": {
+            "Failed": {
+              "order": {
+                "id": 42,
+                "price": "250",
+                "recipe": "Espresso"
+              },
+              "reason": "PaymentFailed"
+            }
+          }
+        }
+      },
+      "step": "02_released"
+    },
+    {
+      "result": {
+        "Err": "UnexpectedEvent"
+      },
+      "step": "03_released"
+    }
+  ]
+}

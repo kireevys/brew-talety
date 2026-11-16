@@ -1,0 +1,4 @@
+[alias]
+test-all = "test --workspace --locked"
+lint = "clippy --workspace --all-targets --all-features --locked -- -D warnings"
+check-core = "check --workspace --locked"

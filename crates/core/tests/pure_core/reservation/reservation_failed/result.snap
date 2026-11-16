@@ -1,0 +1,64 @@
+---
+source: crates/core/tests/pure_core.rs
+---
+{
+  "final_state": {
+    "Failed": {
+      "order": {
+        "id": 42,
+        "price": "250",
+        "recipe": "Espresso"
+      },
+      "reason": "ReservationFailed"
+    }
+  },
+  "steps": [
+    {
+      "result": {
+        "Ok": {
+          "commands": [
+            {
+              "Reserve": {
+                "recipe": "Espresso"
+              }
+            }
+          ],
+          "state": {
+            "Reserving": {
+              "order": {
+                "id": 42,
+                "price": "250",
+                "recipe": "Espresso"
+              }
+            }
+          }
+        }
+      },
+      "step": "01_start"
+    },
+    {
+      "result": {
+        "Ok": {
+          "commands": [],
+          "state": {
+            "Failed": {
+              "order": {
+                "id": 42,
+                "price": "250",
+                "recipe": "Espresso"
+              },
+              "reason": "ReservationFailed"
+            }
+          }
+        }
+      },
+      "step": "02_reservation_failed"
+    },
+    {
+      "result": {
+        "Err": "UnexpectedEvent"
+      },
+      "step": "03_deadline_after_failure"
+    }
+  ]
+}

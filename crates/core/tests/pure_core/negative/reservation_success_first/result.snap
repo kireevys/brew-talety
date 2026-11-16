@@ -1,0 +1,137 @@
+---
+source: crates/core/tests/pure_core.rs
+---
+{
+  "final_state": {
+    "Completed": {
+      "order": {
+        "id": 42,
+        "price": "250",
+        "recipe": "Espresso"
+      }
+    }
+  },
+  "steps": [
+    {
+      "result": {
+        "Ok": {
+          "commands": [
+            {
+              "Reserve": {
+                "recipe": "Espresso"
+              }
+            }
+          ],
+          "state": {
+            "Reserving": {
+              "order": {
+                "id": 42,
+                "price": "250",
+                "recipe": "Espresso"
+              }
+            }
+          }
+        }
+      },
+      "step": "01_start"
+    },
+    {
+      "result": {
+        "Ok": {
+          "commands": [
+            {
+              "Charge": {
+                "amount": "250",
+                "order_id": 42
+              }
+            }
+          ],
+          "state": {
+            "Reserved": {
+              "order": {
+                "id": 42,
+                "price": "250",
+                "recipe": "Espresso"
+              },
+              "reservation_id": 7
+            }
+          }
+        }
+      },
+      "step": "02_reserved"
+    },
+    {
+      "result": {
+        "Err": "UnexpectedEvent"
+      },
+      "step": "03_reservationfailed"
+    },
+    {
+      "result": {
+        "Ok": {
+          "commands": [
+            {
+              "Brew": {
+                "recipe": "Espresso"
+              }
+            }
+          ],
+          "state": {
+            "Brewing": {
+              "order": {
+                "id": 42,
+                "price": "250",
+                "recipe": "Espresso"
+              },
+              "payment_id": 13,
+              "reservation_id": 7
+            }
+          }
+        }
+      },
+      "step": "04_paid"
+    },
+    {
+      "result": {
+        "Ok": {
+          "commands": [
+            {
+              "Consume": {
+                "reservation_id": 7
+              }
+            }
+          ],
+          "state": {
+            "Brewed": {
+              "order": {
+                "id": 42,
+                "price": "250",
+                "recipe": "Espresso"
+              },
+              "payment_id": 13,
+              "reservation_id": 7
+            }
+          }
+        }
+      },
+      "step": "05_brewed"
+    },
+    {
+      "result": {
+        "Ok": {
+          "commands": [],
+          "state": {
+            "Completed": {
+              "order": {
+                "id": 42,
+                "price": "250",
+                "recipe": "Espresso"
+              }
+            }
+          }
+        }
+      },
+      "step": "05_brewed_ack_consumed"
+    }
+  ]
+}

@@ -1,0 +1,175 @@
+---
+source: crates/core/tests/pure_core.rs
+---
+{
+  "final_state": {
+    "Failed": {
+      "order": {
+        "id": 42,
+        "price": "250",
+        "recipe": "Espresso"
+      },
+      "reason": "PaymentTimedOut"
+    }
+  },
+  "steps": [
+    {
+      "result": {
+        "Ok": {
+          "commands": [
+            {
+              "Reserve": {
+                "recipe": "Espresso"
+              }
+            }
+          ],
+          "state": {
+            "Reserving": {
+              "order": {
+                "id": 42,
+                "price": "250",
+                "recipe": "Espresso"
+              }
+            }
+          }
+        }
+      },
+      "step": "01_start"
+    },
+    {
+      "result": {
+        "Ok": {
+          "commands": [
+            {
+              "Charge": {
+                "amount": "250",
+                "order_id": 42
+              }
+            }
+          ],
+          "state": {
+            "Reserved": {
+              "order": {
+                "id": 42,
+                "price": "250",
+                "recipe": "Espresso"
+              },
+              "reservation_id": 7
+            }
+          }
+        }
+      },
+      "step": "02_reserved"
+    },
+    {
+      "result": {
+        "Ok": {
+          "commands": [
+            {
+              "Release": {
+                "reservation_id": 7
+              }
+            }
+          ],
+          "state": {
+            "PaymentTimedOut": {
+              "order": {
+                "id": 42,
+                "price": "250",
+                "recipe": "Espresso"
+              },
+              "reservation_id": 7
+            }
+          }
+        }
+      },
+      "step": "03_paymentdeadlineexpired"
+    },
+    {
+      "result": {
+        "Err": "UnexpectedEvent"
+      },
+      "step": "04_paymentdeadlineexpired"
+    },
+    {
+      "result": {
+        "Err": "UnexpectedEvent"
+      },
+      "step": "05_paymentdeadlineexpired"
+    },
+    {
+      "result": {
+        "Ok": {
+          "commands": [
+            {
+              "Refund": {
+                "payment_id": 13
+              }
+            }
+          ],
+          "state": {
+            "LatePayment": {
+              "order": {
+                "id": 42,
+                "price": "250",
+                "recipe": "Espresso"
+              },
+              "payment_id": 13,
+              "pending": "RefundAndRelease",
+              "reservation_id": 7
+            }
+          }
+        }
+      },
+      "step": "06_paid"
+    },
+    {
+      "result": {
+        "Ok": {
+          "commands": [],
+          "state": {
+            "LatePayment": {
+              "order": {
+                "id": 42,
+                "price": "250",
+                "recipe": "Espresso"
+              },
+              "payment_id": 13,
+              "pending": {
+                "Refund": {
+                  "release": "Confirmed"
+                }
+              },
+              "reservation_id": 7
+            }
+          }
+        }
+      },
+      "step": "06_paid_ack_released"
+    },
+    {
+      "result": {
+        "Ok": {
+          "commands": [],
+          "state": {
+            "Failed": {
+              "order": {
+                "id": 42,
+                "price": "250",
+                "recipe": "Espresso"
+              },
+              "reason": "PaymentTimedOut"
+            }
+          }
+        }
+      },
+      "step": "06_paid_result_refunded"
+    },
+    {
+      "result": {
+        "Err": "UnexpectedEvent"
+      },
+      "step": "07_paid"
+    }
+  ]
+}

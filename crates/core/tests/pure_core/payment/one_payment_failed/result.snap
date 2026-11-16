@@ -1,0 +1,107 @@
+---
+source: crates/core/tests/pure_core.rs
+---
+{
+  "final_state": {
+    "Failed": {
+      "order": {
+        "id": 1,
+        "price": "0.01",
+        "recipe": "Espresso"
+      },
+      "reason": "PaymentFailed"
+    }
+  },
+  "steps": [
+    {
+      "result": {
+        "Ok": {
+          "commands": [
+            {
+              "Reserve": {
+                "recipe": "Espresso"
+              }
+            }
+          ],
+          "state": {
+            "Reserving": {
+              "order": {
+                "id": 1,
+                "price": "0.01",
+                "recipe": "Espresso"
+              }
+            }
+          }
+        }
+      },
+      "step": "01_start"
+    },
+    {
+      "result": {
+        "Ok": {
+          "commands": [
+            {
+              "Charge": {
+                "amount": "0.01",
+                "order_id": 1
+              }
+            }
+          ],
+          "state": {
+            "Reserved": {
+              "order": {
+                "id": 1,
+                "price": "0.01",
+                "recipe": "Espresso"
+              },
+              "reservation_id": 1
+            }
+          }
+        }
+      },
+      "step": "02_reserved"
+    },
+    {
+      "result": {
+        "Ok": {
+          "commands": [
+            {
+              "Release": {
+                "reservation_id": 1
+              }
+            }
+          ],
+          "state": {
+            "PaymentDeclined": {
+              "order": {
+                "id": 1,
+                "price": "0.01",
+                "recipe": "Espresso"
+              },
+              "reservation_id": 1
+            }
+          }
+        }
+      },
+      "step": "03_paymentfailed"
+    },
+    {
+      "result": {
+        "Ok": {
+          "commands": [],
+          "state": {
+            "Failed": {
+              "order": {
+                "id": 1,
+                "price": "0.01",
+                "recipe": "Espresso"
+              },
+              "reason": "PaymentFailed"
+            }
+          }
+        }
+      },
+      "step": "03_paymentfailed_ack_released"
+    }
+  ]
+}

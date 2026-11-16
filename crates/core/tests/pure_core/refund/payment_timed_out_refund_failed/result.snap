@@ -1,0 +1,323 @@
+---
+source: crates/core/tests/pure_core.rs
+---
+{
+  "final_state": {
+    "RequireMeatEngine": {
+      "issue": {
+        "RefundAndRelease": {
+          "payment_id": 303,
+          "reason": "PaymentTimedOut",
+          "refund": "Refused",
+          "release": "Confirmed",
+          "reservation_id": 202
+        }
+      },
+      "order": {
+        "id": 101,
+        "price": "250.07",
+        "recipe": "Espresso"
+      }
+    }
+  },
+  "steps": [
+    {
+      "result": {
+        "Ok": {
+          "commands": [
+            {
+              "Reserve": {
+                "recipe": "Espresso"
+              }
+            }
+          ],
+          "state": {
+            "Reserving": {
+              "order": {
+                "id": 101,
+                "price": "250.07",
+                "recipe": "Espresso"
+              }
+            }
+          }
+        }
+      },
+      "step": "01_start"
+    },
+    {
+      "result": {
+        "Ok": {
+          "commands": [
+            {
+              "Charge": {
+                "amount": "250.07",
+                "order_id": 101
+              }
+            }
+          ],
+          "state": {
+            "Reserved": {
+              "order": {
+                "id": 101,
+                "price": "250.07",
+                "recipe": "Espresso"
+              },
+              "reservation_id": 202
+            }
+          }
+        }
+      },
+      "step": "02_reserved"
+    },
+    {
+      "result": {
+        "Ok": {
+          "commands": [
+            {
+              "Release": {
+                "reservation_id": 202
+              }
+            }
+          ],
+          "state": {
+            "PaymentTimedOut": {
+              "order": {
+                "id": 101,
+                "price": "250.07",
+                "recipe": "Espresso"
+              },
+              "reservation_id": 202
+            }
+          }
+        }
+      },
+      "step": "03_paymentdeadlineexpired"
+    },
+    {
+      "result": {
+        "Ok": {
+          "commands": [
+            {
+              "Refund": {
+                "payment_id": 303
+              }
+            }
+          ],
+          "state": {
+            "LatePayment": {
+              "order": {
+                "id": 101,
+                "price": "250.07",
+                "recipe": "Espresso"
+              },
+              "payment_id": 303,
+              "pending": "RefundAndRelease",
+              "reservation_id": 202
+            }
+          }
+        }
+      },
+      "step": "04_paid"
+    },
+    {
+      "result": {
+        "Ok": {
+          "commands": [],
+          "state": {
+            "LatePayment": {
+              "order": {
+                "id": 101,
+                "price": "250.07",
+                "recipe": "Espresso"
+              },
+              "payment_id": 303,
+              "pending": {
+                "Refund": {
+                  "release": "Confirmed"
+                }
+              },
+              "reservation_id": 202
+            }
+          }
+        }
+      },
+      "step": "04_paid_ack_released"
+    },
+    {
+      "result": {
+        "Err": "AlreadyStarted"
+      },
+      "step": "05_start"
+    },
+    {
+      "result": {
+        "Err": "AlreadyStarted"
+      },
+      "step": "06_start"
+    },
+    {
+      "result": {
+        "Err": "UnexpectedEvent"
+      },
+      "step": "07_reserved"
+    },
+    {
+      "result": {
+        "Err": "UnexpectedEvent"
+      },
+      "step": "08_reserved"
+    },
+    {
+      "result": {
+        "Err": "UnexpectedEvent"
+      },
+      "step": "09_paymentdeadlineexpired"
+    },
+    {
+      "result": {
+        "Err": "UnexpectedEvent"
+      },
+      "step": "10_reservationfailed"
+    },
+    {
+      "result": {
+        "Err": "UnexpectedEvent"
+      },
+      "step": "11_paid"
+    },
+    {
+      "result": {
+        "Err": "UnexpectedEvent"
+      },
+      "step": "12_paid"
+    },
+    {
+      "result": {
+        "Err": "UnexpectedEvent"
+      },
+      "step": "13_paymentfailed"
+    },
+    {
+      "result": {
+        "Err": "UnexpectedEvent"
+      },
+      "step": "14_brewed"
+    },
+    {
+      "result": {
+        "Err": "UnexpectedEvent"
+      },
+      "step": "15_brewfailed"
+    },
+    {
+      "result": {
+        "Ok": {
+          "commands": [
+            {
+              "CallMeatEngine": {
+                "order_id": 101
+              }
+            }
+          ],
+          "state": {
+            "RequireMeatEngine": {
+              "issue": {
+                "RefundAndRelease": {
+                  "payment_id": 303,
+                  "reason": "PaymentTimedOut",
+                  "refund": "Refused",
+                  "release": "Confirmed",
+                  "reservation_id": 202
+                }
+              },
+              "order": {
+                "id": 101,
+                "price": "250.07",
+                "recipe": "Espresso"
+              }
+            }
+          }
+        }
+      },
+      "step": "16_refundfailed"
+    },
+    {
+      "result": {
+        "Err": "UnexpectedEvent"
+      },
+      "step": "17_refundfailed"
+    },
+    {
+      "result": {
+        "Err": "UnexpectedEvent"
+      },
+      "step": "18_refunded"
+    },
+    {
+      "result": {
+        "Err": "AlreadyStarted"
+      },
+      "step": "19_start"
+    },
+    {
+      "result": {
+        "Err": "AlreadyStarted"
+      },
+      "step": "20_start"
+    },
+    {
+      "result": {
+        "Err": "UnexpectedEvent"
+      },
+      "step": "21_reserved"
+    },
+    {
+      "result": {
+        "Err": "UnexpectedEvent"
+      },
+      "step": "22_reserved"
+    },
+    {
+      "result": {
+        "Err": "UnexpectedEvent"
+      },
+      "step": "23_paymentdeadlineexpired"
+    },
+    {
+      "result": {
+        "Err": "UnexpectedEvent"
+      },
+      "step": "24_reservationfailed"
+    },
+    {
+      "result": {
+        "Err": "UnexpectedEvent"
+      },
+      "step": "25_paid"
+    },
+    {
+      "result": {
+        "Err": "UnexpectedEvent"
+      },
+      "step": "26_paid"
+    },
+    {
+      "result": {
+        "Err": "UnexpectedEvent"
+      },
+      "step": "27_paymentfailed"
+    },
+    {
+      "result": {
+        "Err": "UnexpectedEvent"
+      },
+      "step": "28_brewed"
+    },
+    {
+      "result": {
+        "Err": "UnexpectedEvent"
+      },
+      "step": "29_brewfailed"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "Reserved": {
+    "order": {
+      "id": 42,
+      "price": "250",
+      "recipe": "Espresso"
+    },
+    "reservation_id": 7
+  }
+}

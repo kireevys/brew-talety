@@ -1,0 +1,157 @@
+---
+source: crates/core/tests/pure_core.rs
+---
+{
+  "final_state": {
+    "Failed": {
+      "order": {
+        "id": 18446744073709551615,
+        "price": "0.01",
+        "recipe": "Espresso"
+      },
+      "reason": "PaymentTimedOut"
+    }
+  },
+  "steps": [
+    {
+      "result": {
+        "Ok": {
+          "commands": [
+            {
+              "Reserve": {
+                "recipe": "Espresso"
+              }
+            }
+          ],
+          "state": {
+            "Reserving": {
+              "order": {
+                "id": 18446744073709551615,
+                "price": "0.01",
+                "recipe": "Espresso"
+              }
+            }
+          }
+        }
+      },
+      "step": "01_start"
+    },
+    {
+      "result": {
+        "Ok": {
+          "commands": [
+            {
+              "Charge": {
+                "amount": "0.01",
+                "order_id": 18446744073709551615
+              }
+            }
+          ],
+          "state": {
+            "Reserved": {
+              "order": {
+                "id": 18446744073709551615,
+                "price": "0.01",
+                "recipe": "Espresso"
+              },
+              "reservation_id": 0
+            }
+          }
+        }
+      },
+      "step": "02_reserved"
+    },
+    {
+      "result": {
+        "Ok": {
+          "commands": [
+            {
+              "Release": {
+                "reservation_id": 0
+              }
+            }
+          ],
+          "state": {
+            "PaymentTimedOut": {
+              "order": {
+                "id": 18446744073709551615,
+                "price": "0.01",
+                "recipe": "Espresso"
+              },
+              "reservation_id": 0
+            }
+          }
+        }
+      },
+      "step": "03_paymentdeadlineexpired"
+    },
+    {
+      "result": {
+        "Ok": {
+          "commands": [
+            {
+              "Refund": {
+                "payment_id": 18446744073709551614
+              }
+            }
+          ],
+          "state": {
+            "LatePayment": {
+              "order": {
+                "id": 18446744073709551615,
+                "price": "0.01",
+                "recipe": "Espresso"
+              },
+              "payment_id": 18446744073709551614,
+              "pending": "RefundAndRelease",
+              "reservation_id": 0
+            }
+          }
+        }
+      },
+      "step": "04_paid"
+    },
+    {
+      "result": {
+        "Ok": {
+          "commands": [],
+          "state": {
+            "LatePayment": {
+              "order": {
+                "id": 18446744073709551615,
+                "price": "0.01",
+                "recipe": "Espresso"
+              },
+              "payment_id": 18446744073709551614,
+              "pending": {
+                "Refund": {
+                  "release": "Confirmed"
+                }
+              },
+              "reservation_id": 0
+            }
+          }
+        }
+      },
+      "step": "04_paid_ack_released"
+    },
+    {
+      "result": {
+        "Ok": {
+          "commands": [],
+          "state": {
+            "Failed": {
+              "order": {
+                "id": 18446744073709551615,
+                "price": "0.01",
+                "recipe": "Espresso"
+              },
+              "reason": "PaymentTimedOut"
+            }
+          }
+        }
+      },
+      "step": "04_paid_result_refunded"
+    }
+  ]
+}
