@@ -25,7 +25,7 @@ demo-serve *args:
 demo-mobile port="8080": (demo "--bind" ("0.0.0.0:" + port))
 
 demo-wasm:
-    cargo build --locked --release --target-dir target --target wasm32-unknown-unknown -p brew-talety-playground
+    cargo build --locked --profile wasm --target-dir target --target wasm32-unknown-unknown -p brew-talety-playground
 
 demo-build: demo-wasm
     rm -rf playground/dist
@@ -34,7 +34,7 @@ demo-build: demo-wasm
     cp playground/web/index.html playground/dist/
     npm --prefix playground ci --no-audit --no-fund
     npm --prefix playground run build
-    cp target/wasm32-unknown-unknown/release/brew_talety_playground.wasm playground/dist/core.wasm
+    cp target/wasm32-unknown-unknown/wasm/brew_talety_playground.wasm playground/dist/core.wasm
 
 demo-pack: demo-build
     npm --prefix playground run pack

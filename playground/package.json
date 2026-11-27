@@ -1,7 +1,7 @@
 {
   "private": true,
   "scripts": {
-    "build": "esbuild web/app.js web/style.css --bundle --format=esm --jsx=automatic --jsx-import-source=preact --loader:.ttf=file --loader:.png=file --loader:.svg=file --asset-names=assets/[name]-[hash] --outdir=dist",
+    "build": "esbuild web/app.js web/style.css --bundle --minify --format=esm --jsx=automatic --jsx-import-source=preact --loader:.woff2=file --loader:.png=file --loader:.svg=file --asset-names=assets/[name]-[hash] --outdir=dist",
     "pack": "node pack.mjs"
   },
   "devDependencies": {

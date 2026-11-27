@@ -8,8 +8,9 @@ const html = await readFile(new URL("index.html", dist), "utf8");
 const css = await build({
   entryPoints: [fileURLToPath(new URL("style.css", dist))],
   bundle: true,
+  minify: true,
   write: false,
-  loader: { ".ttf": "dataurl", ".png": "dataurl", ".svg": "dataurl" },
+  loader: { ".woff2": "dataurl", ".png": "dataurl", ".svg": "dataurl" },
 });
 const wasm = await readFile(new URL("core.wasm", dist), "base64");
 let standalone = html;
