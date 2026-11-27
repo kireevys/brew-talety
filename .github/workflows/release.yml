@@ -16,21 +16,36 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  quality:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: refs/tags/${{ inputs.tag }}
+          persist-credentials: false
+      - run: rustup component add clippy
+      - run: rustup toolchain install nightly --profile minimal --component rustfmt
+      - run: npm install --global @biomejs/biome@2.5.4
+      - run: pipx install prek==0.4.5
+      - run: prek run --all-files
+
   release:
+    needs: quality
     runs-on: ubuntu-24.04
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           ref: refs/tags/${{ inputs.tag }}
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
           node-version: 22
-      - uses: extractions/setup-just@v3
+          package-manager-cache: false
+      - uses: taiki-e/install-action@just
       - run: rustup target add wasm32-unknown-unknown
-      - run: just test demo-pack
+      - run: just demo-pack
       - name: Package static site
         run: |
           mv playground/dist/brew-talety.html "$RUNNER_TEMP/"
@@ -49,7 +64,7 @@ jobs:
   deploy:
     needs: release
     runs-on: ubuntu-24.04
-    environment: production
+    environment: prod
     steps:
       - name: Download released site
         env:
@@ -61,11 +76,11 @@ jobs:
           tar -xzf coffee-lab.tar.gz -C site
       - name: Upload static files
         env:
-          HOST: ${{ vars.DEPLOY_HOST }}
-          DEPLOY_USER: ${{ vars.DEPLOY_USER }}
+          HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
           DEPLOY_PORT: ${{ vars.DEPLOY_PORT || '22' }}
           SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
-          KNOWN_HOSTS: ${{ vars.DEPLOY_KNOWN_HOSTS }}
+          KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
         run: |
           : "${HOST:?}" "${DEPLOY_USER:?}" "${SSH_KEY:?}" "${KNOWN_HOSTS:?}"
           [[ "$DEPLOY_PORT" =~ ^[0-9]+$ ]]

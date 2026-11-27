@@ -22,12 +22,12 @@ HTML подключает отдельные файлы JavaScript, CSS и WASM 
 
 ## Релиз и выкладка
 
-Выкладка запускается вручную в **Actions → Release Coffee Lab → Run workflow**. Выберите ветку `master` и введите опубликованный тег версии демки. Workflow собирает код этого тега через `just test demo-pack`, публикует архив сайта `coffee-lab.tar.gz` и автономный `brew-talety.html` в GitHub Release, затем выкладывает содержимое архива на VPS через rsync по SSH.
+Выкладка запускается вручную в **Actions → Release Coffee Lab → Run workflow**. Выберите ветку `master` и введите опубликованный тег версии демки. Сначала `prek run --all-files` проверяет код тега. Если проверка проходит, workflow собирает демку через `just demo-pack`, публикует архив сайта `coffee-lab.tar.gz` и автономный `brew-talety.html` в GitHub Release, затем выкладывает содержимое архива на VPS через rsync по SSH.
 
-Для выкладки настройте GitHub environment `production`:
+Выкладка использует GitHub environment `prod`:
 
-- Variables `DEPLOY_HOST` и `DEPLOY_USER` — адрес VPS и отдельный SSH-пользователь выкладки. Для нестандартного SSH-порта задайте `DEPLOY_PORT` (по умолчанию 22).
-- Variable `DEPLOY_KNOWN_HOSTS` — проверенная запись сервера в формате OpenSSH known_hosts. Для нестандартного порта укажите имя в виде `[host]:port`.
+- Secrets `DEPLOY_HOST` и `DEPLOY_USER` — адрес VPS и отдельный SSH-пользователь выкладки. Для нестандартного SSH-порта задайте переменную `DEPLOY_PORT` (по умолчанию 22).
+- Secret `DEPLOY_KNOWN_HOSTS` — проверенная запись сервера в формате OpenSSH known_hosts. Для нестандартного порта укажите имя в виде `[host]:port`.
 - Secret `DEPLOY_SSH_KEY` — приватный ключ выкладки. В `authorized_keys` пользователя на VPS его публичную часть добавляют с ограничением `restrict,command="/usr/bin/rrsync -wo -no-del /var/www/coffee-lab/current/brewtality"` (проверьте путь через `command -v rrsync`).
 
 На VPS нужны rsync и rrsync. Пользователю выкладки дайте запись только в каталог демки, а службе Pingap — чтение. При смене симлинка `current` эти права потребуются и в новой версии. При сбое SSH после публикации релиза повторите задачу `deploy` через **Re-run failed jobs**.
