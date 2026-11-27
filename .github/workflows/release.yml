@@ -1,0 +1,73 @@
+name: Release Coffee Lab
+
+on:
+  push:
+    tags: ['[0-9][0-9]-*']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: coffee-lab-production
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: extractions/setup-just@v3
+      - run: rustup target add wasm32-unknown-unknown
+      - run: just test demo-pack
+      - name: Package static site
+        run: |
+          mv playground/dist/brew-talety.html "$RUNNER_TEMP/"
+          tar -czf "$RUNNER_TEMP/coffee-lab.tar.gz" -C playground/dist .
+      - name: Publish release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$RUNNER_TEMP/coffee-lab.tar.gz" "$RUNNER_TEMP/brew-talety.html" --clobber
+          else
+            gh release create "$TAG" --verify-tag --generate-notes "$RUNNER_TEMP/coffee-lab.tar.gz" "$RUNNER_TEMP/brew-talety.html"
+          fi
+
+  deploy:
+    needs: release
+    runs-on: ubuntu-24.04
+    environment: production
+    steps:
+      - name: Download released site
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern coffee-lab.tar.gz
+          mkdir site
+          tar -xzf coffee-lab.tar.gz -C site
+      - name: Upload static files
+        env:
+          HOST: ${{ vars.DEPLOY_HOST }}
+          DEPLOY_USER: ${{ vars.DEPLOY_USER }}
+          DEPLOY_PORT: ${{ vars.DEPLOY_PORT || '22' }}
+          SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          KNOWN_HOSTS: ${{ vars.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          : "${HOST:?}" "${DEPLOY_USER:?}" "${SSH_KEY:?}" "${KNOWN_HOSTS:?}"
+          [[ "$DEPLOY_PORT" =~ ^[0-9]+$ ]]
+          install -dm700 ~/.ssh
+          umask 077
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          rsync -r --checksum --chmod=D755,F644 --delay-updates \
+            -e "ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes -p $DEPLOY_PORT" \
+            -- site/ "$DEPLOY_USER@$HOST:./"

@@ -19,3 +19,15 @@ Coffee Lab — интерактивная кофемашина к докладу
 HTML подключает отдельные файлы JavaScript, CSS и WASM по относительным URL. Шрифты и изображения для оформления хранятся рядом с исходниками в `web/`. Ссылайтесь на них через относительный `url(...)` в CSS. esbuild копирует их в `dist/assets/` и добавляет хеш содержимого к имени файла. Для этих URL можно включить длительное кеширование. Файлы, которым нужен стабильный URL, кладите в `web/public/`. Например, иконки этой страницы подключены из `./icons/`.
 
 `just demo-pack` дополнительно создаёт `playground/dist/brew-talety.html` со встроенными стилями, шрифтами, иконками, JavaScript и WASM. Для автономной поставки достаточно передать этот файл.
+
+## Релиз и выкладка
+
+Push тега вида `04-release` запускает GitHub Actions. Workflow выполняет `just test demo-pack`, публикует архив сайта `coffee-lab.tar.gz` и автономный `brew-talety.html` в GitHub Release, затем выкладывает содержимое архива на VPS через rsync по SSH. Тег должен указывать на коммит с файлом workflow.
+
+Для выкладки настройте GitHub environment `production`:
+
+- Variables `DEPLOY_HOST` и `DEPLOY_USER` — адрес VPS и отдельный SSH-пользователь выкладки. Для нестандартного SSH-порта задайте `DEPLOY_PORT` (по умолчанию 22).
+- Variable `DEPLOY_KNOWN_HOSTS` — проверенная запись сервера в формате OpenSSH known_hosts. Для нестандартного порта укажите имя в виде `[host]:port`.
+- Secret `DEPLOY_SSH_KEY` — приватный ключ выкладки. В `authorized_keys` пользователя на VPS его публичную часть добавляют с ограничением `restrict,command="/usr/bin/rrsync -wo -no-del /var/www/coffee-lab/current/brewtality"` (проверьте путь через `command -v rrsync`).
+
+На VPS нужны rsync и rrsync. Пользователю выкладки дайте запись только в каталог демки, а службе Pingap — чтение. При смене симлинка `current` эти права потребуются и в новой версии. При сбое SSH после публикации релиза повторите задачу `deploy` через **Re-run failed jobs**.
