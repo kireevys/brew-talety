@@ -5,7 +5,7 @@ source: crates/core/tests/pure_core.rs
   "final_state": {
     "Failed": {
       "order": {
-        "id": 0,
+        "id": "0",
         "price": "0",
         "recipe": "Espresso"
       },
@@ -26,7 +26,7 @@ source: crates/core/tests/pure_core.rs
           "state": {
             "Reserving": {
               "order": {
-                "id": 0,
+                "id": "0",
                 "price": "0",
                 "recipe": "Espresso"
               }
@@ -43,18 +43,18 @@ source: crates/core/tests/pure_core.rs
             {
               "Charge": {
                 "amount": "0",
-                "order_id": 0
+                "order_id": "0"
               }
             }
           ],
           "state": {
             "Reserved": {
               "order": {
-                "id": 0,
+                "id": "0",
                 "price": "0",
                 "recipe": "Espresso"
               },
-              "reservation_id": 0
+              "reservation_id": "0"
             }
           }
         }
@@ -67,18 +67,18 @@ source: crates/core/tests/pure_core.rs
           "commands": [
             {
               "Release": {
-                "reservation_id": 0
+                "reservation_id": "0"
               }
             }
           ],
           "state": {
             "PaymentDeclined": {
               "order": {
-                "id": 0,
+                "id": "0",
                 "price": "0",
                 "recipe": "Espresso"
               },
-              "reservation_id": 0
+              "reservation_id": "0"
             }
           }
         }
@@ -92,7 +92,7 @@ source: crates/core/tests/pure_core.rs
           "state": {
             "Failed": {
               "order": {
-                "id": 0,
+                "id": "0",
                 "price": "0",
                 "recipe": "Espresso"
               },

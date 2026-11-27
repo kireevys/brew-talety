@@ -5,7 +5,7 @@ source: crates/core/tests/pure_core.rs
   "final_state": {
     "Failed": {
       "order": {
-        "id": 42,
+        "id": "42",
         "price": "250",
         "recipe": "Espresso"
       },
@@ -19,18 +19,18 @@ source: crates/core/tests/pure_core.rs
           "commands": [
             {
               "Release": {
-                "reservation_id": 7
+                "reservation_id": "7"
               }
             }
           ],
           "state": {
             "PaymentDeclined": {
               "order": {
-                "id": 42,
+                "id": "42",
                 "price": "250",
                 "recipe": "Espresso"
               },
-              "reservation_id": 7
+              "reservation_id": "7"
             }
           }
         }
@@ -44,7 +44,7 @@ source: crates/core/tests/pure_core.rs
           "state": {
             "Failed": {
               "order": {
-                "id": 42,
+                "id": "42",
                 "price": "250",
                 "recipe": "Espresso"
               },

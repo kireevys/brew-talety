@@ -1,6 +1,6 @@
 use serde::{Deserialize, Serialize};
 
-use crate::{Order, Recipe};
+use crate::{Id, Order, Recipe};
 
 #[derive(Debug, Default, Clone, Serialize, Deserialize)]
 pub enum OrderMachine {
@@ -11,39 +11,39 @@ pub enum OrderMachine {
     },
     Reserved {
         order: Order,
-        reservation_id: u64,
+        reservation_id: Id,
     },
     Brewing {
         order: Order,
-        reservation_id: u64,
-        payment_id: u64,
+        reservation_id: Id,
+        payment_id: Id,
     },
     Completed {
         order: Order,
     },
     Brewed {
         order: Order,
-        reservation_id: u64,
-        payment_id: u64,
+        reservation_id: Id,
+        payment_id: Id,
     },
     PaymentDeclined {
         order: Order,
-        reservation_id: u64,
+        reservation_id: Id,
     },
     PaymentTimedOut {
         order: Order,
-        reservation_id: u64,
+        reservation_id: Id,
     },
     BrewFailed {
         order: Order,
-        payment_id: u64,
-        reservation_id: u64,
+        payment_id: Id,
+        reservation_id: Id,
         pending: Pending,
     },
     LatePayment {
         order: Order,
-        payment_id: u64,
-        reservation_id: u64,
+        payment_id: Id,
+        reservation_id: Id,
         pending: Pending,
     },
     RequireMeatEngine {
@@ -74,22 +74,22 @@ pub enum Pending {
 pub enum Intervention {
     ReservationNoAnswer,
     BrewingNoAnswer {
-        reservation_id: u64,
-        payment_id: u64,
+        reservation_id: Id,
+        payment_id: Id,
     },
     Consume {
-        reservation_id: u64,
-        payment_id: u64,
+        reservation_id: Id,
+        payment_id: Id,
         result: Outcome,
     },
     Release {
-        reservation_id: u64,
+        reservation_id: Id,
         reason: FailureReason,
         result: Outcome,
     },
     RefundAndRelease {
-        reservation_id: u64,
-        payment_id: u64,
+        reservation_id: Id,
+        payment_id: Id,
         reason: FailureReason,
         release: Outcome,
         refund: Outcome,
@@ -114,10 +114,10 @@ pub enum Deadline {
 #[derive(Debug, Deserialize)]
 pub enum Event {
     Start { order: Order },
-    Reserved { reservation_id: u64 },
+    Reserved { reservation_id: Id },
     Deadline(Deadline),
     ReservationFailed,
-    Paid { payment_id: u64 },
+    Paid { payment_id: Id },
     PaymentFailed,
     Brewed,
     BrewFailed,
@@ -129,26 +129,26 @@ pub enum Event {
 #[derive(Debug, Serialize, Deserialize)]
 pub enum Command {
     CallMeatEngine {
-        order_id: u64,
+        order_id: Id,
     },
     Reserve {
         recipe: Recipe,
     },
     Charge {
-        order_id: u64,
+        order_id: Id,
         amount: bigdecimal::BigDecimal,
     },
     Brew {
         recipe: Recipe,
     },
     Consume {
-        reservation_id: u64,
+        reservation_id: Id,
     },
     Refund {
-        payment_id: u64,
+        payment_id: Id,
     },
     Release {
-        reservation_id: u64,
+        reservation_id: Id,
     },
 }
 

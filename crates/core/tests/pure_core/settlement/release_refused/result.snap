@@ -7,12 +7,12 @@ source: crates/core/tests/pure_core.rs
       "issue": {
         "Release": {
           "reason": "PaymentFailed",
-          "reservation_id": 7,
+          "reservation_id": "7",
           "result": "Refused"
         }
       },
       "order": {
-        "id": 42,
+        "id": "42",
         "price": "250",
         "recipe": "Espresso"
       }
@@ -25,18 +25,18 @@ source: crates/core/tests/pure_core.rs
           "commands": [
             {
               "Release": {
-                "reservation_id": 7
+                "reservation_id": "7"
               }
             }
           ],
           "state": {
             "PaymentDeclined": {
               "order": {
-                "id": 42,
+                "id": "42",
                 "price": "250",
                 "recipe": "Espresso"
               },
-              "reservation_id": 7
+              "reservation_id": "7"
             }
           }
         }
@@ -49,7 +49,7 @@ source: crates/core/tests/pure_core.rs
           "commands": [
             {
               "CallMeatEngine": {
-                "order_id": 42
+                "order_id": "42"
               }
             }
           ],
@@ -58,12 +58,12 @@ source: crates/core/tests/pure_core.rs
               "issue": {
                 "Release": {
                   "reason": "PaymentFailed",
-                  "reservation_id": 7,
+                  "reservation_id": "7",
                   "result": "Refused"
                 }
               },
               "order": {
-                "id": 42,
+                "id": "42",
                 "price": "250",
                 "recipe": "Espresso"
               }

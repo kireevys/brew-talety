@@ -1,11 +1,11 @@
 {
   "Brewing": {
     "order": {
-      "id": 42,
+      "id": "42",
       "price": "250",
       "recipe": "Espresso"
     },
-    "payment_id": 13,
-    "reservation_id": 7
+    "payment_id": "13",
+    "reservation_id": "7"
   }
 }

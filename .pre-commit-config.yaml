@@ -17,6 +17,11 @@ repos:
         args: ["--workspace", "--grouped", "--check"]
   - repo: local
     hooks:
+      - id: biome
+        name: Biome (JS и JSX)
+        entry: biome check
+        language: system
+        files: '^playground/web/.*\.(js|jsx)$'
       - id: fmt
         name: fmt
         entry: cargo +nightly fmt --all --check

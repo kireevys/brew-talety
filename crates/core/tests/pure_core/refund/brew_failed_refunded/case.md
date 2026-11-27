@@ -13,8 +13,8 @@ Uninitialized; заказ 101, Espresso, цена `"250.07"` руб.; резер
 - `01_start`: Start → Reserving; Reserve(Espresso).
 - `02_reserved`: Reserved → Reserved; Charge(101, "250.07").
 - `03_paid`: Paid → Brewing; Brew(Espresso).
-- `04_brewfailed` — `"BrewFailed"` → `{"BrewFailed":{"order":{"id":101,"price":"250.07","recipe":"Espresso"},"payment_id":303,"pending":"RefundAndRelease","reservation_id":202}}`. Команды `[{"Refund":{"payment_id":303}},{"Release":{"reservation_id":202}}]`.
-- `04_brewfailed_ack_released` — `{"ReleaseFinished":"Confirmed"}` → `{"BrewFailed":{"order":{"id":101,"price":"250.07","recipe":"Espresso"},"payment_id":303,"pending":{"Refund":{"release":"Confirmed"}},"reservation_id":202}}`. Команды `[]`.
+- `04_brewfailed` — `"BrewFailed"` → `{"BrewFailed":{"order":{"id":"101","price":"250.07","recipe":"Espresso"},"payment_id":"303","pending":"RefundAndRelease","reservation_id":"202"}}`. Команды `[{"Refund":{"payment_id":"303"}},{"Release":{"reservation_id":"202"}}]`.
+- `04_brewfailed_ack_released` — `{"ReleaseFinished":"Confirmed"}` → `{"BrewFailed":{"order":{"id":"101","price":"250.07","recipe":"Espresso"},"payment_id":"303","pending":{"Refund":{"release":"Confirmed"}},"reservation_id":"202"}}`. Команды `[]`.
 - `05_start`: Start → AlreadyStarted; состояние не меняется, приказов нет.
 - `06_start`: Start → AlreadyStarted; состояние не меняется, приказов нет.
 - `07_reserved`: Reserved → UnexpectedEvent; состояние не меняется, приказов нет.

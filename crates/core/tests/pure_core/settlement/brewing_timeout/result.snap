@@ -6,12 +6,12 @@ source: crates/core/tests/pure_core.rs
     "RequireMeatEngine": {
       "issue": {
         "BrewingNoAnswer": {
-          "payment_id": 13,
-          "reservation_id": 7
+          "payment_id": "13",
+          "reservation_id": "7"
         }
       },
       "order": {
-        "id": 42,
+        "id": "42",
         "price": "250",
         "recipe": "Espresso"
       }
@@ -24,7 +24,7 @@ source: crates/core/tests/pure_core.rs
           "commands": [
             {
               "CallMeatEngine": {
-                "order_id": 42
+                "order_id": "42"
               }
             }
           ],
@@ -32,12 +32,12 @@ source: crates/core/tests/pure_core.rs
             "RequireMeatEngine": {
               "issue": {
                 "BrewingNoAnswer": {
-                  "payment_id": 13,
-                  "reservation_id": 7
+                  "payment_id": "13",
+                  "reservation_id": "7"
                 }
               },
               "order": {
-                "id": 42,
+                "id": "42",
                 "price": "250",
                 "recipe": "Espresso"
               }

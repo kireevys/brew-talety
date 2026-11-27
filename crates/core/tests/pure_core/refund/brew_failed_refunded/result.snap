@@ -5,7 +5,7 @@ source: crates/core/tests/pure_core.rs
   "final_state": {
     "Failed": {
       "order": {
-        "id": 101,
+        "id": "101",
         "price": "250.07",
         "recipe": "Espresso"
       },
@@ -26,7 +26,7 @@ source: crates/core/tests/pure_core.rs
           "state": {
             "Reserving": {
               "order": {
-                "id": 101,
+                "id": "101",
                 "price": "250.07",
                 "recipe": "Espresso"
               }
@@ -43,18 +43,18 @@ source: crates/core/tests/pure_core.rs
             {
               "Charge": {
                 "amount": "250.07",
-                "order_id": 101
+                "order_id": "101"
               }
             }
           ],
           "state": {
             "Reserved": {
               "order": {
-                "id": 101,
+                "id": "101",
                 "price": "250.07",
                 "recipe": "Espresso"
               },
-              "reservation_id": 202
+              "reservation_id": "202"
             }
           }
         }
@@ -74,12 +74,12 @@ source: crates/core/tests/pure_core.rs
           "state": {
             "Brewing": {
               "order": {
-                "id": 101,
+                "id": "101",
                 "price": "250.07",
                 "recipe": "Espresso"
               },
-              "payment_id": 303,
-              "reservation_id": 202
+              "payment_id": "303",
+              "reservation_id": "202"
             }
           }
         }
@@ -92,25 +92,25 @@ source: crates/core/tests/pure_core.rs
           "commands": [
             {
               "Refund": {
-                "payment_id": 303
+                "payment_id": "303"
               }
             },
             {
               "Release": {
-                "reservation_id": 202
+                "reservation_id": "202"
               }
             }
           ],
           "state": {
             "BrewFailed": {
               "order": {
-                "id": 101,
+                "id": "101",
                 "price": "250.07",
                 "recipe": "Espresso"
               },
-              "payment_id": 303,
+              "payment_id": "303",
               "pending": "RefundAndRelease",
-              "reservation_id": 202
+              "reservation_id": "202"
             }
           }
         }
@@ -124,17 +124,17 @@ source: crates/core/tests/pure_core.rs
           "state": {
             "BrewFailed": {
               "order": {
-                "id": 101,
+                "id": "101",
                 "price": "250.07",
                 "recipe": "Espresso"
               },
-              "payment_id": 303,
+              "payment_id": "303",
               "pending": {
                 "Refund": {
                   "release": "Confirmed"
                 }
               },
-              "reservation_id": 202
+              "reservation_id": "202"
             }
           }
         }
@@ -214,7 +214,7 @@ source: crates/core/tests/pure_core.rs
           "state": {
             "Failed": {
               "order": {
-                "id": 101,
+                "id": "101",
                 "price": "250.07",
                 "recipe": "Espresso"
               },

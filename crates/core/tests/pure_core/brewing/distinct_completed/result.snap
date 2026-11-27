@@ -5,7 +5,7 @@ source: crates/core/tests/pure_core.rs
   "final_state": {
     "Completed": {
       "order": {
-        "id": 18446744073709551615,
+        "id": "18446744073709551615",
         "price": "0.01",
         "recipe": "Espresso"
       }
@@ -25,7 +25,7 @@ source: crates/core/tests/pure_core.rs
           "state": {
             "Reserving": {
               "order": {
-                "id": 18446744073709551615,
+                "id": "18446744073709551615",
                 "price": "0.01",
                 "recipe": "Espresso"
               }
@@ -42,18 +42,18 @@ source: crates/core/tests/pure_core.rs
             {
               "Charge": {
                 "amount": "0.01",
-                "order_id": 18446744073709551615
+                "order_id": "18446744073709551615"
               }
             }
           ],
           "state": {
             "Reserved": {
               "order": {
-                "id": 18446744073709551615,
+                "id": "18446744073709551615",
                 "price": "0.01",
                 "recipe": "Espresso"
               },
-              "reservation_id": 0
+              "reservation_id": "0"
             }
           }
         }
@@ -73,12 +73,12 @@ source: crates/core/tests/pure_core.rs
           "state": {
             "Brewing": {
               "order": {
-                "id": 18446744073709551615,
+                "id": "18446744073709551615",
                 "price": "0.01",
                 "recipe": "Espresso"
               },
-              "payment_id": 18446744073709551614,
-              "reservation_id": 0
+              "payment_id": "18446744073709551614",
+              "reservation_id": "0"
             }
           }
         }
@@ -91,19 +91,19 @@ source: crates/core/tests/pure_core.rs
           "commands": [
             {
               "Consume": {
-                "reservation_id": 0
+                "reservation_id": "0"
               }
             }
           ],
           "state": {
             "Brewed": {
               "order": {
-                "id": 18446744073709551615,
+                "id": "18446744073709551615",
                 "price": "0.01",
                 "recipe": "Espresso"
               },
-              "payment_id": 18446744073709551614,
-              "reservation_id": 0
+              "payment_id": "18446744073709551614",
+              "reservation_id": "0"
             }
           }
         }
@@ -117,7 +117,7 @@ source: crates/core/tests/pure_core.rs
           "state": {
             "Completed": {
               "order": {
-                "id": 18446744073709551615,
+                "id": "18446744073709551615",
                 "price": "0.01",
                 "recipe": "Espresso"
               }

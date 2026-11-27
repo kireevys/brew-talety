@@ -13,8 +13,8 @@ Uninitialized; заказ 101, Espresso, цена `"250.07"` руб.; резер
 - `01_start`: Start → Reserving; Reserve(Espresso).
 - `02_reserved`: Reserved → Reserved; Charge(101, "250.07").
 - `03_paid`: Paid → Brewing; Brew(Espresso).
-- `04_brewfailed` — `"BrewFailed"` → `{"BrewFailed":{"order":{"id":101,"price":"250.07","recipe":"Espresso"},"payment_id":303,"pending":"RefundAndRelease","reservation_id":202}}`. Команды `[{"Refund":{"payment_id":303}},{"Release":{"reservation_id":202}}]`.
-- `04_brewfailed_ack_released` — `{"ReleaseFinished":"Confirmed"}` → `{"BrewFailed":{"order":{"id":101,"price":"250.07","recipe":"Espresso"},"payment_id":303,"pending":{"Refund":{"release":"Confirmed"}},"reservation_id":202}}`. Команды `[]`.
+- `04_brewfailed` — `"BrewFailed"` → `{"BrewFailed":{"order":{"id":"101","price":"250.07","recipe":"Espresso"},"payment_id":"303","pending":"RefundAndRelease","reservation_id":"202"}}`. Команды `[{"Refund":{"payment_id":"303"}},{"Release":{"reservation_id":"202"}}]`.
+- `04_brewfailed_ack_released` — `{"ReleaseFinished":"Confirmed"}` → `{"BrewFailed":{"order":{"id":"101","price":"250.07","recipe":"Espresso"},"payment_id":"303","pending":{"Refund":{"release":"Confirmed"}},"reservation_id":"202"}}`. Команды `[]`.
 - `05_start`: Start → AlreadyStarted; состояние не меняется, приказов нет.
 - `06_start`: Start → AlreadyStarted; состояние не меняется, приказов нет.
 - `07_reserved`: Reserved → UnexpectedEvent; состояние не меняется, приказов нет.
@@ -26,7 +26,7 @@ Uninitialized; заказ 101, Espresso, цена `"250.07"` руб.; резер
 - `13_paymentfailed`: PaymentFailed → UnexpectedEvent; состояние не меняется, приказов нет.
 - `14_brewed`: Brewed → UnexpectedEvent; состояние не меняется, приказов нет.
 - `15_brewfailed`: BrewFailed → UnexpectedEvent; состояние не меняется, приказов нет.
-- `16_refundfailed` — `{"RefundFinished":"Refused"}` → `{"RequireMeatEngine":{"issue":{"RefundAndRelease":{"payment_id":303,"reason":"BrewFailed","refund":"Refused","release":"Confirmed","reservation_id":202}},"order":{"id":101,"price":"250.07","recipe":"Espresso"}}}`. Команды `[{"CallMeatEngine":{"order_id":101}}]`.
+- `16_refundfailed` — `{"RefundFinished":"Refused"}` → `{"RequireMeatEngine":{"issue":{"RefundAndRelease":{"payment_id":"303","reason":"BrewFailed","refund":"Refused","release":"Confirmed","reservation_id":"202"}},"order":{"id":"101","price":"250.07","recipe":"Espresso"}}}`. Команды `[{"CallMeatEngine":{"order_id":"101"}}]`.
 - `17_refundfailed`: RefundFinished(Refused) → UnexpectedEvent; состояние не меняется, приказов нет.
 - `18_refunded`: RefundFinished(Confirmed) → UnexpectedEvent; состояние не меняется, приказов нет.
 - `19_start`: Start → AlreadyStarted; состояние не меняется, приказов нет.
@@ -43,4 +43,4 @@ Uninitialized; заказ 101, Espresso, цена `"250.07"` руб.; резер
 
 ## Итог
 
-`{"RequireMeatEngine":{"issue":{"RefundAndRelease":{"payment_id":303,"reason":"BrewFailed","refund":"Refused","release":"Confirmed","reservation_id":202}},"order":{"id":101,"price":"250.07","recipe":"Espresso"}}}`.
+`{"RequireMeatEngine":{"issue":{"RefundAndRelease":{"payment_id":"303","reason":"BrewFailed","refund":"Refused","release":"Confirmed","reservation_id":"202"}},"order":{"id":"101","price":"250.07","recipe":"Espresso"}}}`.

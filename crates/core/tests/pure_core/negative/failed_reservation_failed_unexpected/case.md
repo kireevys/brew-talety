@@ -8,31 +8,31 @@
 
 ## Предусловия и данные
 
-Денежные поля `price` и `amount` — точные десятичные строки в рублях; идентификаторы — u64.
+Денежные поля `price` и `amount` — точные десятичные строки в рублях; идентификаторы — десятичные строки в диапазоне u64.
 
-Начальное состояние — `Uninitialized`; все промежуточные состояния получены событиями, не подставлены напрямую. Заказ `{"id":42,"recipe":"Espresso","price":"250"}`, reservation_id=`7`, payment_id=`13`. Полные данные каждого входа приведены ниже; для отвергнутого входа payload не заменяет сохранённые данные.
+Начальное состояние — `Uninitialized`; все промежуточные состояния получены событиями, не подставлены напрямую. Заказ `{"id":"42","recipe":"Espresso","price":"250"}`, reservation_id=`7`, payment_id=`13`. Полные данные каждого входа приведены ниже; для отвергнутого входа payload не заменяет сохранённые данные.
 
 ## Шаги и ожидания
 
 | Шаг | Вход | Ожидаемый результат |
 | --- | --- | --- |
-| `01_start` | `{"Start":{"order":{"id":42,"recipe":"Espresso","price":"250"}}}` | `{"Reserving":{"order":{"id":42,"price":"250","recipe":"Espresso"}}}`; команды `[{"Reserve":{"recipe":"Espresso"}}]` |
-| `02_reservationfailed` | `"ReservationFailed"` | `{"Failed":{"order":{"id":42,"recipe":"Espresso","price":"250"},"reason":"ReservationFailed"}}`; команды `[]` |
+| `01_start` | `{"Start":{"order":{"id":"42","recipe":"Espresso","price":"250"}}}` | `{"Reserving":{"order":{"id":"42","price":"250","recipe":"Espresso"}}}`; команды `[{"Reserve":{"recipe":"Espresso"}}]` |
+| `02_reservationfailed` | `"ReservationFailed"` | `{"Failed":{"order":{"id":"42","recipe":"Espresso","price":"250"},"reason":"ReservationFailed"}}`; команды `[]` |
 | `02a_1_refunded` | `{"RefundFinished":"Confirmed"}` | отказ `UnexpectedEvent`; состояние сохранено, команд нет |
 | `02a_2_refundfailed` | `{"RefundFinished":"Refused"}` | отказ `UnexpectedEvent`; состояние сохранено, команд нет |
-| `03_start` | `{"Start":{"order":{"id":42,"recipe":"Espresso","price":"250"}}}` | отказ `AlreadyStarted`; состояние `FailedReservationFailed` сохранено, команд нет |
-| `04_start` | `{"Start":{"order":{"id":42,"recipe":"Espresso","price":"250"}}}` | отказ `AlreadyStarted`; состояние `FailedReservationFailed` сохранено, команд нет |
-| `05_start` | `{"Start":{"order":{"id":43,"price":"300","recipe":"Espresso"}}}` | отказ `AlreadyStarted`; состояние `FailedReservationFailed` сохранено, команд нет |
-| `06_reserved` | `{"Reserved":{"reservation_id":7}}` | отказ `UnexpectedEvent`; состояние `FailedReservationFailed` сохранено, команд нет |
-| `07_reserved` | `{"Reserved":{"reservation_id":7}}` | отказ `UnexpectedEvent`; состояние `FailedReservationFailed` сохранено, команд нет |
-| `08_reserved` | `{"Reserved":{"reservation_id":999}}` | отказ `UnexpectedEvent`; состояние `FailedReservationFailed` сохранено, команд нет |
+| `03_start` | `{"Start":{"order":{"id":"42","recipe":"Espresso","price":"250"}}}` | отказ `AlreadyStarted`; состояние `FailedReservationFailed` сохранено, команд нет |
+| `04_start` | `{"Start":{"order":{"id":"42","recipe":"Espresso","price":"250"}}}` | отказ `AlreadyStarted`; состояние `FailedReservationFailed` сохранено, команд нет |
+| `05_start` | `{"Start":{"order":{"id":"43","price":"300","recipe":"Espresso"}}}` | отказ `AlreadyStarted`; состояние `FailedReservationFailed` сохранено, команд нет |
+| `06_reserved` | `{"Reserved":{"reservation_id":"7"}}` | отказ `UnexpectedEvent`; состояние `FailedReservationFailed` сохранено, команд нет |
+| `07_reserved` | `{"Reserved":{"reservation_id":"7"}}` | отказ `UnexpectedEvent`; состояние `FailedReservationFailed` сохранено, команд нет |
+| `08_reserved` | `{"Reserved":{"reservation_id":"999"}}` | отказ `UnexpectedEvent`; состояние `FailedReservationFailed` сохранено, команд нет |
 | `09_paymentdeadlineexpired` | `{"Deadline":"Payment"}` | отказ `UnexpectedEvent`; состояние `FailedReservationFailed` сохранено, команд нет |
 | `10_paymentdeadlineexpired` | `{"Deadline":"Payment"}` | отказ `UnexpectedEvent`; состояние `FailedReservationFailed` сохранено, команд нет |
 | `11_reservationfailed` | `"ReservationFailed"` | отказ `UnexpectedEvent`; состояние `FailedReservationFailed` сохранено, команд нет |
 | `12_reservationfailed` | `"ReservationFailed"` | отказ `UnexpectedEvent`; состояние `FailedReservationFailed` сохранено, команд нет |
-| `13_paid` | `{"Paid":{"payment_id":13}}` | отказ `UnexpectedEvent`; состояние `FailedReservationFailed` сохранено, команд нет |
-| `14_paid` | `{"Paid":{"payment_id":13}}` | отказ `UnexpectedEvent`; состояние `FailedReservationFailed` сохранено, команд нет |
-| `15_paid` | `{"Paid":{"payment_id":888}}` | отказ `UnexpectedEvent`; состояние `FailedReservationFailed` сохранено, команд нет |
+| `13_paid` | `{"Paid":{"payment_id":"13"}}` | отказ `UnexpectedEvent`; состояние `FailedReservationFailed` сохранено, команд нет |
+| `14_paid` | `{"Paid":{"payment_id":"13"}}` | отказ `UnexpectedEvent`; состояние `FailedReservationFailed` сохранено, команд нет |
+| `15_paid` | `{"Paid":{"payment_id":"888"}}` | отказ `UnexpectedEvent`; состояние `FailedReservationFailed` сохранено, команд нет |
 | `16_paymentfailed` | `"PaymentFailed"` | отказ `UnexpectedEvent`; состояние `FailedReservationFailed` сохранено, команд нет |
 | `17_paymentfailed` | `"PaymentFailed"` | отказ `UnexpectedEvent`; состояние `FailedReservationFailed` сохранено, команд нет |
 | `18_brewed` | `"Brewed"` | отказ `UnexpectedEvent`; состояние `FailedReservationFailed` сохранено, команд нет |
@@ -44,4 +44,4 @@
 
 ## Итог
 
-`{"Failed":{"order":{"id":42,"recipe":"Espresso","price":"250"},"reason":"ReservationFailed"}}`. Сверяется полный Result, порядок и payload команд и final_state. Отказ не выдаёт Decision и не изменяет переносимое runner состояние.
+`{"Failed":{"order":{"id":"42","recipe":"Espresso","price":"250"},"reason":"ReservationFailed"}}`. Сверяется полный Result, порядок и payload команд и final_state. Отказ не выдаёт Decision и не изменяет переносимое runner состояние.

@@ -6,15 +6,15 @@ source: crates/core/tests/pure_core.rs
     "RequireMeatEngine": {
       "issue": {
         "RefundAndRelease": {
-          "payment_id": 13,
+          "payment_id": "13",
           "reason": "BrewFailed",
           "refund": "Confirmed",
           "release": "Refused",
-          "reservation_id": 7
+          "reservation_id": "7"
         }
       },
       "order": {
-        "id": 42,
+        "id": "42",
         "price": "250",
         "recipe": "Espresso"
       }
@@ -27,25 +27,25 @@ source: crates/core/tests/pure_core.rs
           "commands": [
             {
               "Refund": {
-                "payment_id": 13
+                "payment_id": "13"
               }
             },
             {
               "Release": {
-                "reservation_id": 7
+                "reservation_id": "7"
               }
             }
           ],
           "state": {
             "BrewFailed": {
               "order": {
-                "id": 42,
+                "id": "42",
                 "price": "250",
                 "recipe": "Espresso"
               },
-              "payment_id": 13,
+              "payment_id": "13",
               "pending": "RefundAndRelease",
-              "reservation_id": 7
+              "reservation_id": "7"
             }
           }
         }
@@ -59,17 +59,17 @@ source: crates/core/tests/pure_core.rs
           "state": {
             "BrewFailed": {
               "order": {
-                "id": 42,
+                "id": "42",
                 "price": "250",
                 "recipe": "Espresso"
               },
-              "payment_id": 13,
+              "payment_id": "13",
               "pending": {
                 "Refund": {
                   "release": "Refused"
                 }
               },
-              "reservation_id": 7
+              "reservation_id": "7"
             }
           }
         }
@@ -88,7 +88,7 @@ source: crates/core/tests/pure_core.rs
           "commands": [
             {
               "CallMeatEngine": {
-                "order_id": 42
+                "order_id": "42"
               }
             }
           ],
@@ -96,15 +96,15 @@ source: crates/core/tests/pure_core.rs
             "RequireMeatEngine": {
               "issue": {
                 "RefundAndRelease": {
-                  "payment_id": 13,
+                  "payment_id": "13",
                   "reason": "BrewFailed",
                   "refund": "Confirmed",
                   "release": "Refused",
-                  "reservation_id": 7
+                  "reservation_id": "7"
                 }
               },
               "order": {
-                "id": 42,
+                "id": "42",
                 "price": "250",
                 "recipe": "Espresso"
               }

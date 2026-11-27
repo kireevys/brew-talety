@@ -4,7 +4,7 @@ version.workspace = true
 edition.workspace = true
 
 [dependencies]
-bigdecimal = { workspace = true, features = ["serde"] }
+bigdecimal = { workspace = true, features = ["serde", "string-only"] }
 serde.workspace = true
 
 [dev-dependencies]

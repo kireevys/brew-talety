@@ -1,0 +1,15 @@
+{
+  "files": {
+    "includes": ["playground/web/**/*.js", "playground/web/**/*.jsx"]
+  },
+  "formatter": {
+    "indentStyle": "space",
+    "indentWidth": 2,
+    "lineWidth": 100
+  },
+  "linter": {
+    "rules": {
+      "recommended": true
+    }
+  }
+}

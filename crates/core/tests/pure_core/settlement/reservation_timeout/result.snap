@@ -6,7 +6,7 @@ source: crates/core/tests/pure_core.rs
     "RequireMeatEngine": {
       "issue": "ReservationNoAnswer",
       "order": {
-        "id": 42,
+        "id": "42",
         "price": "250",
         "recipe": "Espresso"
       }
@@ -19,7 +19,7 @@ source: crates/core/tests/pure_core.rs
           "commands": [
             {
               "CallMeatEngine": {
-                "order_id": 42
+                "order_id": "42"
               }
             }
           ],
@@ -27,7 +27,7 @@ source: crates/core/tests/pure_core.rs
             "RequireMeatEngine": {
               "issue": "ReservationNoAnswer",
               "order": {
-                "id": 42,
+                "id": "42",
                 "price": "250",
                 "recipe": "Espresso"
               }
