@@ -22,7 +22,7 @@ HTML подключает отдельные файлы JavaScript, CSS и WASM 
 
 ## Релиз и выкладка
 
-Выкладка запускается вручную в **Actions → Release Coffee Lab → Run workflow**. Выберите ветку `master` и введите опубликованный тег версии демки. Сначала `prek run --all-files` проверяет код тега. Если проверка проходит, workflow собирает демку через `just demo-pack`, публикует архив сайта `coffee-lab.tar.gz` и автономный `brew-talety.html` в GitHub Release, затем выкладывает содержимое архива на VPS через rsync по SSH.
+Выкладка запускается вручную в **Actions → Release Coffee Lab → Run workflow**. Выберите ветку в **Use workflow from**. Workflow проверяет её коммит через `prek run --all-files`, собирает тот же коммит через `just demo-pack` и выкладывает сайт на VPS через rsync по SSH. Архив сайта `coffee-lab.tar.gz` и автономный `brew-talety.html` доступны на странице запуска в **Artifacts → coffee-lab**.
 
 Выкладка использует GitHub environment `prod`:
 

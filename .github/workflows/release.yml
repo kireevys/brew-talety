@@ -2,11 +2,6 @@ name: Release Coffee Lab
 
 on:
   workflow_dispatch:
-    inputs:
-      tag:
-        description: Существующий тег для выкладки
-        required: true
-        type: string
 
 permissions:
   contents: read
@@ -17,11 +12,11 @@ concurrency:
 
 jobs:
   quality:
+    if: github.ref_type == 'branch'
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: refs/tags/${{ inputs.tag }}
           persist-credentials: false
       - run: rustup component add clippy
       - run: rustup toolchain install nightly --profile minimal --component rustfmt
@@ -32,12 +27,9 @@ jobs:
   release:
     needs: quality
     runs-on: ubuntu-24.04
-    permissions:
-      contents: write
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: refs/tags/${{ inputs.tag }}
           persist-credentials: false
       - uses: actions/setup-node@v6
         with:
@@ -50,28 +42,24 @@ jobs:
         run: |
           mv playground/dist/brew-talety.html "$RUNNER_TEMP/"
           tar -czf "$RUNNER_TEMP/coffee-lab.tar.gz" -C playground/dist .
-      - name: Publish release assets
-        env:
-          GH_TOKEN: ${{ github.token }}
-          TAG: ${{ inputs.tag }}
-        run: |
-          if gh release view "$TAG" >/dev/null 2>&1; then
-            gh release upload "$TAG" "$RUNNER_TEMP/coffee-lab.tar.gz" "$RUNNER_TEMP/brew-talety.html" --clobber
-          else
-            gh release create "$TAG" --verify-tag --generate-notes "$RUNNER_TEMP/coffee-lab.tar.gz" "$RUNNER_TEMP/brew-talety.html"
-          fi
+      - uses: actions/upload-artifact@v6
+        with:
+          name: coffee-lab
+          path: |
+            ${{ runner.temp }}/coffee-lab.tar.gz
+            ${{ runner.temp }}/brew-talety.html
+          if-no-files-found: error
+          overwrite: true
 
   deploy:
     needs: release
     runs-on: ubuntu-24.04
     environment: prod
     steps:
-      - name: Download released site
-        env:
-          GH_TOKEN: ${{ github.token }}
-          TAG: ${{ inputs.tag }}
-        run: |
-          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern coffee-lab.tar.gz
+      - uses: actions/download-artifact@v7
+        with:
+          name: coffee-lab
+      - run: |
           mkdir site
           tar -xzf coffee-lab.tar.gz -C site
       - name: Upload static files
