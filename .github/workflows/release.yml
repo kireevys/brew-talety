@@ -1,8 +1,12 @@
 name: Release Coffee Lab
 
 on:
-  push:
-    tags: ['[0-9][0-9]-*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Существующий тег для выкладки
+        required: true
+        type: string
 
 permissions:
   contents: read
@@ -19,6 +23,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: refs/tags/${{ inputs.tag }}
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
@@ -33,7 +38,7 @@ jobs:
       - name: Publish release assets
         env:
           GH_TOKEN: ${{ github.token }}
-          TAG: ${{ github.ref_name }}
+          TAG: ${{ inputs.tag }}
         run: |
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" "$RUNNER_TEMP/coffee-lab.tar.gz" "$RUNNER_TEMP/brew-talety.html" --clobber
@@ -49,7 +54,7 @@ jobs:
       - name: Download released site
         env:
           GH_TOKEN: ${{ github.token }}
-          TAG: ${{ github.ref_name }}
+          TAG: ${{ inputs.tag }}
         run: |
           gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern coffee-lab.tar.gz
           mkdir site

@@ -22,7 +22,7 @@ HTML подключает отдельные файлы JavaScript, CSS и WASM 
 
 ## Релиз и выкладка
 
-Push тега вида `04-release` запускает GitHub Actions. Workflow выполняет `just test demo-pack`, публикует архив сайта `coffee-lab.tar.gz` и автономный `brew-talety.html` в GitHub Release, затем выкладывает содержимое архива на VPS через rsync по SSH. Тег должен указывать на коммит с файлом workflow.
+Выкладка запускается вручную в **Actions → Release Coffee Lab → Run workflow**. Выберите ветку `master` и введите опубликованный тег версии демки. Workflow собирает код этого тега через `just test demo-pack`, публикует архив сайта `coffee-lab.tar.gz` и автономный `brew-talety.html` в GitHub Release, затем выкладывает содержимое архива на VPS через rsync по SSH.
 
 Для выкладки настройте GitHub environment `production`:
 
